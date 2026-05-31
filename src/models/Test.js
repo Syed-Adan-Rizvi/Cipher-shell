@@ -1,0 +1,14 @@
+import mongoose from 'mongoose';
+
+const TestSchema = new mongoose.Schema(
+  {
+    message: {
+      type: String,
+      required: true,
+    },
+  },
+  { timestamps: true }
+);
+
+// Agar model pehle se bana hua hai toh wahi use karo, warna naya bana lo
+export default mongoose.models.Test || mongoose.model('Test', TestSchema);
